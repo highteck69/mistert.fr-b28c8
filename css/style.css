@@ -61,14 +61,14 @@ header.scrolled {
 }
 
 .logo-image {
-    height: 60px;
+    height: 72px;
     width: auto;
     margin-bottom: 0.5rem;
     transition: all 0.3s ease;
 }
 
 header.scrolled .logo-image {
-    height: 45px;
+    height: 54px;
 }
 
 .logo-script {
@@ -89,11 +89,11 @@ header.scrolled .logo-image {
 
 nav ul {
     display: flex;
-    gap: 2.5rem;
+    gap: 3.5rem;
 }
 
 nav a {
-    font-size: 0.9rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 400;
@@ -150,14 +150,15 @@ nav a.active::after {
 }
 
 .hero h3 {
-    font-size: 2.2rem;
+    font-size: 1.76rem;
     font-weight: 300;
+    margin-top: -1rem;
     margin-bottom: 2rem;
     line-height: 1.3;
 }
 
 .hero p {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: #666;
     margin-bottom: 1.5rem;
     font-weight: 300;
@@ -208,28 +209,16 @@ nav a.active::after {
 
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    grid-auto-flow: dense;
 }
 
 .portfolio-item {
     position: relative;
     overflow: hidden;
     background-color: #f0f0f0;
-    min-height: 300px;
     cursor: pointer;
-}
-
-.portfolio-item.large {
-    grid-column: span 2;
-    grid-row: span 2;
-    min-height: 620px;
-}
-
-.portfolio-item.tall {
-    grid-row: span 2;
-    min-height: 620px;
+    aspect-ratio: 1 / 1;
 }
 
 .portfolio-item img,
@@ -372,7 +361,87 @@ nav a.active::after {
     }
 }
 
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    overflow: auto;
+    animation: fadeIn 0.3s ease;
+}
+
+.lightbox.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    animation: zoomIn 0.3s ease;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    color: #fff;
+    font-size: 50px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10000;
+    line-height: 1;
+}
+
+.lightbox-close:hover {
+    color: #ccc;
+    transform: rotate(90deg);
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    text-align: center;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 5px;
+}
+
+
 /* Responsive Design */
+@media (max-width: 1024px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
     header {
         flex-direction: row;
@@ -423,10 +492,7 @@ nav a.active::after {
         gap: 3rem;
     }
 
-    .portfolio-item.large,
-    .portfolio-item.tall {
-        grid-column: span 1;
-        grid-row: span 1;
-        min-height: 300px;
+    .portfolio-grid {
+        grid-template-columns: 1fr;
     }
 }

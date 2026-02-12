@@ -38,7 +38,6 @@
     <main>
         <section id="accueil" class="hero">
             <div class="hero-content">
-                <h2>GRAPHISTE INDÉPENDANT</h2>
                 <h3>Spécialisé dans la conception graphique, packaging et édition</h3>
                 <p>Avec plus de 28 ans d’expérience dans le design, le packaging et l’édition, je mets ma créativité et
                     mon savoir-faire au service de votre image. Logo, charte graphique, supports de communication…
@@ -58,7 +57,7 @@
 
             <div class="portfolio-grid">
                 <!-- Branding & Identity -->
-                <div class="portfolio-item large">
+                <div class="portfolio-item">
                     <img src="img/LeCoqSportif.jpg" alt="Le Coq Sportif - Branding">
                     <div class="overlay">
                         <h3>Le Coq Sportif</h3>
@@ -84,18 +83,18 @@
                 </div>
 
                 <!-- Editorial & Print -->
-                <div class="portfolio-item tall">
-                    <img src="img/Magazine_PS.jpg" alt="Magazine PlayStation">
+                <div class="portfolio-item">
+                    <img src="img/Magazine_PS.jpg" alt="Magazine FDJ">
                     <div class="overlay">
-                        <h3>Magazine PlayStation</h3>
+                        <h3>Magazine FDJ</h3>
                         <p>Édition & Mise en page</p>
                     </div>
                 </div>
 
                 <div class="portfolio-item">
-                    <img src="img/PS_MacBook_on_Armchair_.jpg" alt="PlayStation - Visuel">
+                    <img src="img/PS_MacBook_on_Armchair_.jpg" alt="FDJ - Visuel">
                     <div class="overlay">
-                        <h3>PlayStation</h3>
+                        <h3>FDJ</h3>
                         <p>Communication Visuelle</p>
                     </div>
                 </div>
@@ -118,7 +117,7 @@
                 </div>
 
                 <!-- FDJ & Gaming -->
-                <div class="portfolio-item large">
+                <div class="portfolio-item">
                     <img src="img/Bermuda-FDJ.jpg" alt="FDJ Bermuda">
                     <div class="overlay">
                         <h3>FDJ Bermuda</h3>
@@ -168,7 +167,7 @@
                     </div>
                 </div>
 
-                <div class="portfolio-item tall">
+                <div class="portfolio-item">
                     <img src="img/Visuel-Regilait.jpg" alt="Régilait">
                     <div class="overlay">
                         <h3>Régilait</h3>
@@ -268,6 +267,13 @@
             </div>
         </section>
     </main>
+
+    <!-- Lightbox pour agrandir les images -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">×</span>
+        <img class="lightbox-content" id="lightbox-img" alt="Image agrandie">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
 
     <script src="js/script.js"></script>
 </body>

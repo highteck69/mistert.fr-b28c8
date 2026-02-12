@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // Header Scroll Effect
     const header = document.getElementById('header');
     window.addEventListener('scroll', () => {
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile Menu Toggle
     const menuToggle = document.querySelector('.mobile-menu-toggle');
     const nav = document.querySelector('nav');
-    
+
     menuToggle.addEventListener('click', () => {
         nav.classList.toggle('active');
         const icon = menuToggle.querySelector('i');
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const targetId = this.getAttribute('href');
             const targetElement = document.querySelector(targetId);
-            
+
             if (targetElement) {
                 const headerOffset = 100;
                 const elementPosition = targetElement.getBoundingClientRect().top;
@@ -88,4 +88,59 @@ document.addEventListener('DOMContentLoaded', () => {
         item.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
         observer.observe(item);
     });
+
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.querySelector('.lightbox-close');
+
+    // Open lightbox when clicking on portfolio items
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+        item.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            // Get the image from this portfolio item
+            const img = this.querySelector('img');
+            if (!img) return;
+
+            lightbox.classList.add('active');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+
+            // Get the caption from the overlay
+            const overlay = this.querySelector('.overlay');
+            if (overlay) {
+                const title = overlay.querySelector('h3')?.textContent || '';
+                const subtitle = overlay.querySelector('p')?.textContent || '';
+                lightboxCaption.textContent = title + (subtitle ? ' - ' + subtitle : '');
+            }
+
+            // Prevent body scroll when lightbox is open
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    // Close lightbox when clicking the X button
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    // Close lightbox when clicking outside the image
+    lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    // Close lightbox with Escape key
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+            closeLightbox();
+        }
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
 });
